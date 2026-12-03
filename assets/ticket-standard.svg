@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="519" viewBox="0 0 1536 519">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#08090b"/><stop offset=".52" stop-color="#202226"/><stop offset="1" stop-color="#090a0c"/></linearGradient>
+ <linearGradient id="silver" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="#aeb4bd"/><stop offset=".52" stop-color="#f7f8fa"/><stop offset=".78" stop-color="#858d98"/><stop offset="1" stop-color="#e9edf2"/></linearGradient>
+ <pattern id="grain" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 31L32 0M-8 8L8 -8M24 40L40 24" stroke="#fff" stroke-opacity=".035" stroke-width="1"/></pattern>
+</defs>
+<rect width="1536" height="519" fill="url(#bg)"/><rect width="1536" height="519" fill="url(#grain)"/>
+<rect x="14" y="14" width="1508" height="491" rx="20" fill="none" stroke="url(#silver)" stroke-width="3"/>
+<path d="M40 42H1050M40 477H1050" stroke="url(#silver)" stroke-opacity=".6" stroke-width="2"/>
+<path d="M1080 25V494" stroke="#dce1e8" stroke-opacity=".45" stroke-width="2" stroke-dasharray="8 10"/>
+<circle cx="1080" cy="0" r="23" fill="#090a0c"/><circle cx="1080" cy="519" r="23" fill="#090a0c"/>
+<path d="M70 85H160" stroke="url(#silver)" stroke-width="5"/>
+<text x="70" y="190" fill="#f5f6f8" font-family="Arial,sans-serif" font-size="94" font-weight="900" letter-spacing="7">BM BLACK</text>
+<text x="75" y="244" fill="#c5cbd3" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="10">OFFICIAL EVENT ACCESS</text>
+<text x="75" y="330" fill="#fff" font-family="Arial,sans-serif" font-size="44" font-weight="800" letter-spacing="5">STANDARD</text>
+<text x="75" y="382" fill="#aeb4bd" font-family="Arial,sans-serif" font-size="22" letter-spacing="4">BILLET D’ENTRÉE • ACCÈS UNIQUE</text>
+<path d="M75 420H850" stroke="url(#silver)" stroke-opacity=".5" stroke-width="2"/>
+<text x="75" y="460" fill="#d5dae1" font-family="Arial,sans-serif" font-size="17" letter-spacing="3">PRÉSENTEZ CE BILLET À L’ENTRÉE</text>
+<text x="1115" y="80" fill="#e9edf2" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="4">SCAN &amp; ACCESS</text>
+<path d="M1115 98H1470" stroke="#c4cbd4" stroke-opacity=".55" stroke-width="2"/>
+<text x="1115" y="455" fill="#aeb4bd" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">BM BLACK • OFFICIAL</text>
+</svg>

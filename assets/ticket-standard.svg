@@ -11,7 +11,14 @@
 <path d="M1218 18V418" stroke="#cbd0d8" stroke-width="3" stroke-dasharray="9 9" opacity=".9"/>
 <circle cx="1218" cy="0" r="20" fill="#080808"/><circle cx="1218" cy="436" r="20" fill="#080808"/>
 <text x="82" y="67" fill="#cbd0d8" font-family="Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="5">ÉVÉNEMENT EXCLUSIF • 30 DÉCEMBRE 2026</text>
-<image href="app-icon2.jpg" x="82" y="112" width="116" height="116" preserveAspectRatio="xMidYMid meet"/>
+<g transform="translate(91 117) scale(.105)">
+ <circle cx="450" cy="450" r="400" fill="#080807" stroke="url(#frame)" stroke-width="22"/>
+ <path d="M260 240 L300 150 L385 205 L450 105 L515 205 L600 150 L640 240 Z" fill="url(#frame)" stroke="#f4f5f7" stroke-width="12" stroke-linejoin="round"/>
+ <circle cx="300" cy="145" r="15" fill="#f4f5f7"/><circle cx="450" cy="100" r="18" fill="#f4f5f7"/><circle cx="600" cy="145" r="15" fill="#f4f5f7"/>
+ <path d="M280 255 H620" stroke="url(#frame)" stroke-width="14"/>
+ <text x="450" y="620" text-anchor="middle" font-family="Georgia,serif" font-size="142" font-weight="bold" fill="url(#frame)">BM</text>
+ <text x="450" y="735" text-anchor="middle" font-family="Arial,sans-serif" font-size="90" font-weight="900" letter-spacing="15" fill="#f5e2b0">BLACK</text>
+ </g>
 <text x="235" y="171" fill="#f4f5f7" font-family="Arial,sans-serif" font-size="75" font-weight="900" letter-spacing="3">BM BLACK</text>
 <text x="239" y="208" fill="#d8dce2" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="6">OFFICIAL • MUSIC • LIVE</text>
 <rect x="238" y="226" width="180" height="34" rx="7" fill="url(#frame)"/>

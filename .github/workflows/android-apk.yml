@@ -51,6 +51,32 @@ jobs:
               subprocess.run(["convert", "-background", "none", str(source), "-thumbnail", f"{size}x{size}^", "-gravity", "center", "-extent", f"{size}x{size}", str(target / "ic_launcher.png")], check=True)
               subprocess.run(["convert", "-background", "none", str(source), "-thumbnail", f"{size}x{size}^", "-gravity", "center", "-extent", f"{size}x{size}", str(target / "ic_launcher_round.png")], check=True)
           PY
+      - name: Configurer les icônes adaptatives Android
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          res = Path("android/app/src/main/res")
+          source = Path("assets/app-icon2.jpg")
+          sizes = {"mipmap-mdpi":108,"mipmap-hdpi":162,"mipmap-xhdpi":216,"mipmap-xxhdpi":324,"mipmap-xxxhdpi":432}
+          for folder, size in sizes.items():
+              target = res / folder
+              target.mkdir(parents=True, exist_ok=True)
+              subprocess.run([
+                  "convert", str(source), "-thumbnail", f"{int(size*0.80)}x{int(size*0.80)}",
+                  "-gravity", "center", "-background", "none", "-extent", f"{size}x{size}",
+                  str(target / "ic_launcher_foreground.png")
+              ], check=True)
+          adaptive = res / "mipmap-anydpi-v26"
+          adaptive.mkdir(parents=True, exist_ok=True)
+          xml = """<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@android:color/black" />
+              <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+          </adaptive-icon>
+          """
+          (adaptive / "ic_launcher.xml").write_text(xml)
+          (adaptive / "ic_launcher_round.xml").write_text(xml)
+          PY
       - name: Ajouter le service natif d'impression Android
         run: |
           python3 - <<'PY'

@@ -110,7 +110,11 @@ footer{border-top:1px solid rgba(228,189,99,.12);letter-spacing:.12em;font-size:
 <section id="appPanel" class="hidden">
 <div class="panel"><div class="grid"><div><div class="eyebrow">Session active</div><strong id="staffName">Utilisateur autorisé</strong><div class="muted" id="roleLabel"></div></div><div class="actions" style="align-items:center;justify-content:flex-end"><button id="logoutBtn">Déconnexion</button></div></div></div>
 <div class="tabs" id="tabs"><button class="tab" data-tab="create" aria-selected="true">Générer les tickets</button><button class="tab" data-tab="tickets" aria-selected="false">Billets générés</button><button class="tab" data-tab="check" aria-selected="false">Contrôle à l'entrée</button><button class="tab" data-tab="agents" aria-selected="false">Gestion des agents</button></div>
-<section id="create" class="panel hidden"><h2>Génération en série</h2>
+<section id="create" class="panel hidden">
+<div class="notice" style="margin-bottom:18px"><strong>Réinitialiser la billetterie</strong><br>Supprime tous les billets, QR codes et scans de cet événement. Les comptes agents et administrateur sont conservés. Cette action est définitive.</div>
+<div class="actions"><button id="resetTicketsBtn" type="button">Réinitialiser tous les tickets</button></div>
+<div id="resetTicketsMessage" aria-live="polite" class="muted"></div>
+<h2>Génération en série</h2>
 <div class="grid"><div><label for="batchName">Nom du lot (facultatif)</label><input id="batchName" maxlength="70" placeholder="Ex. VIP - première vente"></div><div><label for="type">Catégorie</label><select id="type"><option value="STANDARD">STANDARD — 500 F</option><option value="VIP">VIP — 1 000 F CFA</option><option value="VVIP">VVIP — SOUS RÉSERVE</option><option value="INVITATION">INVITATION — sans prix</option></select></div>
 <div><label for="quantity">Quantité (1 à 1 000)</label><input id="quantity" type="number" min="1" max="1000" value="50"></div></div>
 <div class="notice">Chaque billet est créé dans la base centrale avec un identifiant QR unique. Seul un administrateur peut générer des billets. Le billet VIP coûte 1 000 F CFA. Les VVIP restent sous réserve et les invitations n'ont aucun prix imprimé.</div>
@@ -161,6 +165,20 @@ $('agentLoginForm').addEventListener('submit',e=>{e.preventDefault();loginWithCr
 $('resetPasswordBtn').addEventListener('click',async()=>{const email=$('adminEmail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){say('adminLoginMessage','Saisis l’adresse e-mail administrateur.','bad');return}$('resetPasswordBtn').disabled=true;say('adminLoginMessage','Envoi du lien de réinitialisation…');const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});$('resetPasswordBtn').disabled=false;if(error){say('adminLoginMessage','Impossible d’envoyer le lien : '+error.message,'bad');return}say('adminLoginMessage','Si cette adresse correspond au compte, un lien de réinitialisation vient d’être envoyé.','ok');});
 $('pendingLogout').addEventListener('click',async()=>{await db.auth.signOut();currentUser=null;$('pendingPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden');});
 $('logoutBtn').addEventListener('click',async()=>{await stopScan();await db.auth.signOut();currentUser=null;staff=null;eventInfo=null;$('appPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden');});
+$('resetTicketsBtn').addEventListener('click',async()=>{
+  if(staff?.role!=='admin'||!eventInfo?.id){say('resetTicketsMessage','Action réservée à l’administrateur.','bad');return}
+  const confirmation=prompt('Pour confirmer la suppression définitive de TOUS les tickets et QR codes, écris exactement : REINITIALISER');
+  if(confirmation!=='REINITIALISER'){say('resetTicketsMessage','Réinitialisation annulée.');return}
+  const btn=$('resetTicketsBtn');btn.disabled=true;say('resetTicketsMessage','Réinitialisation sécurisée en cours…');
+  try{
+    const {data,error}=await db.rpc('admin_reset_tickets',{p_event_id:eventInfo.id});
+    if(error)throw error;
+    lastBatch=[];lastBatchId=null;$('printBatchBtn').disabled=true;$('printArea').innerHTML='';
+    say('resetTicketsMessage','Terminé : '+(data?.tickets_deleted??0)+' billet(s), '+(data?.scans_deleted??0)+' scan(s) et '+(data?.batches_deleted??0)+' lot(s) supprimés. Les agents et leurs accès sont conservés.','ok');
+    await refreshStats();await loadBatches();await loadTickets();
+  }catch(e){say('resetTicketsMessage','Échec de la réinitialisation : '+(e.message||'erreur inconnue'),'bad');}
+  finally{btn.disabled=false;}
+});
 $('generateBtn').addEventListener('click',async()=>{const quantity=Number($('quantity').value),type=$('type').value;if(!Number.isInteger(quantity)||quantity<1||quantity>1000){say('batchInfo','Choisis une quantité entre 1 et 1 000.','bad');return}$('generateBtn').disabled=true;say('batchInfo','Création sécurisée des billets…');const {data,error}=await db.rpc('admin_generate_tickets',{p_event_id:eventInfo.id,p_ticket_type:type,p_quantity:quantity,p_batch_name:$('batchName').value.trim()||null});$('generateBtn').disabled=false;if(error){say('batchInfo','Échec : '+error.message,'bad');return}lastBatch=data||[];lastBatchId=lastBatch[0]?.batch_id||null;if(!lastBatch.length){say('batchInfo','Aucun billet retourné.','bad');return}printTickets(lastBatch);$('printBatchBtn').disabled=false;say('batchInfo','Lot '+( $('batchName').value.trim()||lastBatchId.slice(0,8))+' : '+lastBatch.length+' billet(s) '+type+' créés. Tu peux imprimer ce lot ou le retrouver dans l’historique.','ok');await refreshStats();await loadBatches();});
 $('printBatchBtn').addEventListener('click',()=>{if(!lastBatch.length)return;try{if(window.BMPrint&&typeof window.BMPrint.printWebView==='function'){window.BMPrint.printWebView('BM BLACK Billets');}else{window.print();}}catch(e){alert('Impossible de lancer l’impression : '+(e?.message||e));}});
 function displayResult(out){if(out==='accepted')say('result','ACCEPTÉ — billet valide. Entrée autorisée.','ok');else if(out==='already_used')say('result','REFUSÉ — ce billet a déjà été utilisé.','bad');else say('result','REFUSÉ — billet introuvable ou non valable.','bad');}

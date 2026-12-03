@@ -1,23 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="519" viewBox="0 0 1536 519">
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="436" viewBox="0 0 1536 436">
 <defs>
- <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#08090b"/><stop offset=".52" stop-color="#202226"/><stop offset="1" stop-color="#090a0c"/></linearGradient>
- <linearGradient id="silver" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="#aeb4bd"/><stop offset=".52" stop-color="#f7f8fa"/><stop offset=".78" stop-color="#858d98"/><stop offset="1" stop-color="#e9edf2"/></linearGradient>
- <pattern id="grain" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 31L32 0M-8 8L8 -8M24 40L40 24" stroke="#fff" stroke-opacity=".035" stroke-width="1"/></pattern>
+ <linearGradient id="frame" x2="1" y2="1"><stop stop-color="#f4f5f7"/><stop offset=".48" stop-color="#cbd0d8"/><stop offset="1" stop-color="#777f8a"/></linearGradient>
+ <linearGradient id="base" x2="1" y2="1"><stop stop-color="#050505"/><stop offset=".55" stop-color="#191b20"/><stop offset="1" stop-color="#050505"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#cbd0d8" stop-opacity=".23"/><stop offset="1" stop-color="#cbd0d8" stop-opacity="0"/></radialGradient>
 </defs>
-<rect width="1536" height="519" fill="url(#bg)"/><rect width="1536" height="519" fill="url(#grain)"/>
-<rect x="14" y="14" width="1508" height="491" rx="20" fill="none" stroke="url(#silver)" stroke-width="3"/>
-<path d="M40 42H1050M40 477H1050" stroke="url(#silver)" stroke-opacity=".6" stroke-width="2"/>
-<path d="M1080 25V494" stroke="#dce1e8" stroke-opacity=".45" stroke-width="2" stroke-dasharray="8 10"/>
-<circle cx="1080" cy="0" r="23" fill="#090a0c"/><circle cx="1080" cy="519" r="23" fill="#090a0c"/>
-<path d="M70 85H160" stroke="url(#silver)" stroke-width="5"/>
-<image href="app-icon2.jpg" x="66" y="92" width="112" height="112" preserveAspectRatio="xMidYMid meet"/>
-<text x="205" y="190" fill="#f5f6f8" font-family="Arial,sans-serif" font-size="78" font-weight="900" letter-spacing="5">BM BLACK</text>
-<text x="210" y="244" fill="#c5cbd3" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="10">OFFICIAL EVENT ACCESS</text>
-<text x="75" y="330" fill="#fff" font-family="Arial,sans-serif" font-size="44" font-weight="800" letter-spacing="5">STANDARD</text>
-<text x="75" y="382" fill="#aeb4bd" font-family="Arial,sans-serif" font-size="22" letter-spacing="4">BILLET D’ENTRÉE • ACCÈS UNIQUE</text>
-<path d="M75 420H850" stroke="url(#silver)" stroke-opacity=".5" stroke-width="2"/>
-<text x="75" y="460" fill="#d5dae1" font-family="Arial,sans-serif" font-size="17" letter-spacing="3">PRÉSENTEZ CE BILLET À L’ENTRÉE</text>
-<text x="1115" y="80" fill="#e9edf2" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="4">SCAN &amp; ACCESS</text>
-<path d="M1115 98H1470" stroke="#c4cbd4" stroke-opacity=".55" stroke-width="2"/>
-<text x="1115" y="455" fill="#aeb4bd" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">BM BLACK • OFFICIAL</text>
+<rect width="1536" height="436" fill="url(#base)"/>
+<ellipse cx="720" cy="200" rx="650" ry="350" fill="url(#glow)"/>
+<rect x="14" y="14" width="1508" height="408" rx="18" fill="none" stroke="url(#frame)" stroke-width="5"/>
+<rect x="24" y="24" width="1488" height="388" rx="13" fill="none" stroke="#cbd0d8" stroke-opacity=".22" stroke-width="1.5"/>
+<path d="M1218 18V418" stroke="#cbd0d8" stroke-width="3" stroke-dasharray="9 9" opacity=".9"/>
+<circle cx="1218" cy="0" r="20" fill="#080808"/><circle cx="1218" cy="436" r="20" fill="#080808"/>
+<text x="82" y="67" fill="#cbd0d8" font-family="Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="5">ÉVÉNEMENT EXCLUSIF • 30 DÉCEMBRE 2026</text>
+<image href="app-icon2.jpg" x="82" y="112" width="116" height="116" preserveAspectRatio="xMidYMid meet"/>
+<text x="235" y="171" fill="#f4f5f7" font-family="Arial,sans-serif" font-size="75" font-weight="900" letter-spacing="3">BM BLACK</text>
+<text x="239" y="208" fill="#d8dce2" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="6">OFFICIAL • MUSIC • LIVE</text>
+<rect x="238" y="226" width="180" height="34" rx="7" fill="url(#frame)"/>
+<text x="328" y="249" text-anchor="middle" fill="#100d07" font-family="Arial,sans-serif" font-size="17" font-weight="900" letter-spacing="2">PASS STANDARD</text>
+<text x="238" y="307" fill="#f4f5f7" font-family="Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="5">GRAND CONCERT</text>
+<text x="238" y="350" fill="#cbd0d8" font-family="Arial,sans-serif" font-size="39" font-weight="900" font-style="italic" letter-spacing="3">GUEHOUO</text>
+<text x="82" y="385" fill="#d8dce2" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="1">30 DÉCEMBRE 2026   •   À PARTIR DE 20H   •   FOYER DES JEUNES</text>
+<text x="650" y="407" fill="#cbd0d8" font-family="Arial,sans-serif" font-size="11" letter-spacing="4">BM BLACK • LIVE EXPERIENCE • BM BLACK</text>
+<text x="1240" y="51" fill="#cbd0d8" font-family="Arial,sans-serif" font-size="13" font-weight="900" letter-spacing="2">N° DE BILLET</text>
+<text x="1240" y="69" fill="#d8dce2" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2">TALON DE CONTRÔLE</text>
 </svg>

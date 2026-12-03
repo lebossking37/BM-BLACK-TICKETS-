@@ -10,8 +10,9 @@
 <path d="M1080 25V494" stroke="#dce1e8" stroke-opacity=".45" stroke-width="2" stroke-dasharray="8 10"/>
 <circle cx="1080" cy="0" r="23" fill="#090a0c"/><circle cx="1080" cy="519" r="23" fill="#090a0c"/>
 <path d="M70 85H160" stroke="url(#silver)" stroke-width="5"/>
-<text x="70" y="190" fill="#f5f6f8" font-family="Arial,sans-serif" font-size="94" font-weight="900" letter-spacing="7">BM BLACK</text>
-<text x="75" y="244" fill="#c5cbd3" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="10">OFFICIAL EVENT ACCESS</text>
+<image href="app-icon2.jpg" x="66" y="92" width="112" height="112" preserveAspectRatio="xMidYMid meet"/>
+<text x="205" y="190" fill="#f5f6f8" font-family="Arial,sans-serif" font-size="78" font-weight="900" letter-spacing="5">BM BLACK</text>
+<text x="210" y="244" fill="#c5cbd3" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="10">OFFICIAL EVENT ACCESS</text>
 <text x="75" y="330" fill="#fff" font-family="Arial,sans-serif" font-size="44" font-weight="800" letter-spacing="5">STANDARD</text>
 <text x="75" y="382" fill="#aeb4bd" font-family="Arial,sans-serif" font-size="22" letter-spacing="4">BILLET D’ENTRÉE • ACCÈS UNIQUE</text>
 <path d="M75 420H850" stroke="url(#silver)" stroke-opacity=".5" stroke-width="2"/>

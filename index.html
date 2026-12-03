@@ -219,7 +219,7 @@ db.auth.onAuthStateChange((_event,session)=>{if(!session&&currentUser){currentUs
 <script>
 (function(){
   const splash=document.getElementById('bmAppSplash');
-  if(!splash || !(window.Capacitor || window.Capacitor?.isNativePlatform?.())) return;
+  if(!splash || window.Capacitor?.isNativePlatform?.() !== true) return;
   splash.classList.add('is-visible');
   const dismiss=()=>{setTimeout(()=>{splash.classList.add('is-hiding');setTimeout(()=>splash.remove(),400);},900);};
   if(document.readyState==='complete') dismiss();

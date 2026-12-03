@@ -115,8 +115,16 @@ footer{border-top:1px solid rgba(228,189,99,.12);letter-spacing:.12em;font-size:
  .print-ticket.invitation .ticket-access-overlay{background:linear-gradient(100deg,#fff,#d8dce2);color:#111}
  .print-ticket.vvip .ticket-access-overlay{background:linear-gradient(100deg,#f1d58e,#c69b4b);color:#080704}
 }
+
+/* Écran de démarrage réservé à l'application Android Capacitor */
+#bmAppSplash{display:none;position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 50% 45%,#292013 0%,#090909 68%);align-items:center;justify-content:center;opacity:1;transition:opacity .35s ease}
+#bmAppSplash img{display:block;width:min(76vw,340px);height:min(76vw,340px);object-fit:contain;border-radius:22px;box-shadow:0 0 55px rgba(220,174,75,.18)}
+#bmAppSplash.is-visible{display:flex}
+#bmAppSplash.is-hiding{opacity:0;pointer-events:none}
 </style></head>
 <body>
+<div id="bmAppSplash" aria-hidden="true"><img src="./assets/app-icon2.jpg" alt="BM BLACK Billetterie"></div>
+
 <header><div class="brand"><div class="brand-mark"><img src="./assets/app-icon2.jpg" alt="Logo officiel BM BLACK"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg></div><div class="brand-copy"><strong>BM <span>BLACK</span></strong><small>OFFICIAL TICKETING</small></div></div><div class="header-tag">BILLETTERIE OFFICIELLE</div></header>
 <main>
 <section class="hero"><div class="eyebrow">ÉVÉNEMENT OFFICIEL · 30 DÉCEMBRE 2026</div><h1>BM <span>BLACK</span><br>Billetterie</h1><p class="muted" id="eventLine">Foyer des Jeunes • Guéh­ouo</p><div class="actions"><a class="download-apk" href="https://github.com/lebossking37/BM-BLACK-TICKETS-/releases/download/apk-26/app-debug.apk" download="BM-BLACK-BILLETTERIE.apk" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 17px;border-radius:12px;background:linear-gradient(135deg,#f0d58f,#c69b4b);border:1px solid #e4bd63;color:#171109;text-decoration:none;font-weight:850">⬇ Télécharger l’application Android (APK)</a></div><p class="muted" style="font-size:12px;margin:10px 0 0">Pour Android • Téléchargement direct depuis Chrome</p></section>
@@ -207,4 +215,16 @@ async function stopScan(){if(scanner){try{if(scanner.isScanning)await scanner.st
 $('scanBtn').addEventListener('click',startScan);$('stopBtn').addEventListener('click',stopScan);
 (async()=>{const {data}=await db.auth.getSession();if(data.session)await enterApp(data.session.user)})();
 db.auth.onAuthStateChange((_event,session)=>{if(!session&&currentUser){currentUser=null;staff=null;eventInfo=null;$('appPanel').classList.add('hidden');$('pendingPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden');}});
-</script></body></html>
+</script>
+<script>
+(function(){
+  const splash=document.getElementById('bmAppSplash');
+  if(!splash || !(window.Capacitor || window.Capacitor?.isNativePlatform?.())) return;
+  splash.classList.add('is-visible');
+  const dismiss=()=>{setTimeout(()=>{splash.classList.add('is-hiding');setTimeout(()=>splash.remove(),400);},900);};
+  if(document.readyState==='complete') dismiss();
+  else window.addEventListener('load',dismiss,{once:true});
+  setTimeout(dismiss,5000);
+})();
+</script>
+</body></html>
